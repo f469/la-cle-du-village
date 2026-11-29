@@ -1,9 +1,11 @@
 -- La Clé du Village: a small adventure game for LÖVE 11.x
 local World = require("world")
 
+-- MAP
 local T = World.TILE
 local MAP_H = 18 * T -- map height (576); the status bar takes up the rest
 
+-- STATE
 local state = "title" -- title | play | dead | win
 local world, player, npc, key, chest
 local slimes, hearts = {}, {}
