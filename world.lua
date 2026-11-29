@@ -1,14 +1,14 @@
--- world.lua : carte en tuiles, collisions et dessin du décor
+-- world.lua: tile map, collisions and scenery drawing
 local World = {}
 
 local T = 32
 World.TILE = T
 
--- Légende :
---  #  mur        T  arbre       ~  eau        D  porte verrouillée
---  .  herbe
---  @  départ du joueur   N  l'Ancien (PNJ)   K  clé
---  S  slime      h  coeur     C  coffre au trésor
+-- Legend:
+--  #  wall       T  tree        ~  water      D  locked door
+--  .  grass
+--  @  player start   N  the Elder (NPC)   K  key
+--  S  slime      h  heart     C  treasure chest
 local LEVEL = {
   "#########################",
   "#.T.....T.......T.#...C.#",
@@ -36,7 +36,7 @@ local ENTITY = { ["@"] = true, N = true, K = true, S = true, h = true, C = true 
 function World.load()
   local w = { tiles = {}, spawns = {}, rows = #LEVEL, cols = #LEVEL[1] }
   for r, line in ipairs(LEVEL) do
-    assert(#line == w.cols, "carte : la ligne " .. r .. " n'a pas la bonne longueur")
+    assert(#line == w.cols, "map: row " .. r .. " has the wrong length")
     w.tiles[r] = {}
     for c = 1, #line do
       local ch = line:sub(c, c)
@@ -61,7 +61,7 @@ function World.setTile(w, c, r, ch)
   end
 end
 
--- Une boîte (x, y, largeur, hauteur) touche-t-elle une tuile solide ?
+-- Does a box (x, y, width, height) touch a solid tile?
 function World.blocked(w, x, y, bw, bh)
   local c0 = math.floor(x / T) + 1
   local c1 = math.floor((x + bw - 0.001) / T) + 1
@@ -75,7 +75,7 @@ function World.blocked(w, x, y, bw, bh)
   return false
 end
 
--- Liste des tuiles de type `ch` qui touchent la boîte
+-- List of tiles of type `ch` that touch the box
 function World.tilesOverlapping(w, box, ch)
   local found = {}
   local c0 = math.floor(box.x / T) + 1
@@ -99,7 +99,7 @@ function World.draw(w, time)
       local x, y = (c - 1) * T, (r - 1) * T
       local ch = w.tiles[r][c]
 
-      -- herbe de fond (damier très discret)
+      -- background grass (very subtle checkerboard)
       if (c + r) % 2 == 0 then g.setColor(0.36, 0.62, 0.30) else g.setColor(0.34, 0.59, 0.28) end
       g.rectangle("fill", x, y, T, T)
 
